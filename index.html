@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScoreBaz - Neon Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Russo+One&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="glow-layer glow-1"></div>
+    <div class="glow-layer glow-2"></div>
+
+    <div class="app-wrapper">
+        
+    <header>
+    <div class="brand-container">
+        <h2 class="cricbaz-logo">
+            <span class="moving-wrapper">
+                <span class="part-cric">Cric</span><span class="part-baz">Baz</span>
+            </span>
+        </h2>
+        <p class="tagline">Future of Scoring</p>
+    </div>
+
+    <div class="profile-box glass-card">
+        <img src="https://i.pravatar.cc/150?img=33" alt="Profile">
+    </div>
+</header>
+   
+
+        <section class="hero-section">
+            <div class="live-match-card glass-card">
+                <div class="card-top">
+                    <span class="badge live-badge">● LIVE NOW</span>
+                    <span class="match-format">T20 Final</span>
+                </div>
+                <div class="scores-area">
+                    <div class="team">
+                        <h3>KINGS</h3>
+                        <span class="score">182/4</span>
+                    </div>
+                    <div class="vs">V/S</div>
+                    <div class="team">
+                        <h3>ZALMI</h3>
+                        <span class="score">45/1</span>
+                        <small>(4.2 Ov)</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="swipe-container-wrapper">
+                <p class="action-text">START NEW INNINGS</p>
+                <div class="swipe-track glass-card" id="swipeTrack">
+                    <div class="swipe-text-bg">SWIPE TO SCORE >></div>
+                    <div class="swipe-handle neon-glow" id="swipeHandle">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-box glass-card">
+                <h4>Matches</h4>
+                <span class="stat-num neon-blue">142</span>
+            </div>
+            <div class="stat-box glass-card">
+                <h4>Win %</h4>
+                <span class="stat-num neon-green">88%</span>
+            </div>
+            <div class="stat-box glass-card">
+                <h4>Runs</h4>
+                <span class="stat-num neon-purple">4.2K</span>
+            </div>
+        </section>
+
+        <section class="menu-grid">
+            <div class="menu-btn glass-card">
+                <i class="fa-solid fa-shirt neon-icon-blue"></i>
+                <span>Teams</span>
+            </div>
+            <div class="menu-btn glass-card">
+                <i class="fa-solid fa-trophy neon-icon-purple"></i>
+                <span>Series</span>
+            </div>
+             <div class="menu-btn glass-card">
+                <i class="fa-solid fa-chart-simple neon-icon-green"></i>
+                <span>Stats</span>
+            </div>
+            <div class="menu-btn glass-card" onclick="openHistoryPage()">
+    <i class="fa-solid fa-clock-rotate-left neon-icon-orange"></i>
+    <span>History</span>
+</div>
+
+
+        </section>
+
+        <nav class="glass-nav">
+            <a href="#" class="active"><i class="fa-solid fa-house"></i></a>
+            <a href="#"><i class="fa-regular fa-calendar"></i></a>
+            <div class="fab-holder">
+                 <button class="fab neon-glow"><i class="fa-solid fa-plus"></i></button>
+            </div>
+            <a href="#" onclick="openHistoryPage()">
+    <i class="fa-solid fa-clock-rotate-left"></i>
+</a>
+
+            <a href="#" onclick="openProfileMenu()"><i class="fa-regular fa-user"></i></a>
+
+        </nav>
+
+    </div>
+<div id="fabOptions" class="fab-options hidden-section">
+    <button class="fab-action" onclick="openScheduleModal()">
+        <span class="fab-label">Schedule Match</span>
+        <div class="fab-icon-small"><i class="fa-solid fa-calendar-plus"></i></div>
+    </button>
+    <button class="fab-action" onclick="showTournamentComingSoon()">
+        <span class="fab-label">Create Tournament</span>
+        <div class="fab-icon-small" style="background: #ffd700; box-shadow: 0 0 10px #ffd700;">
+            <i class="fa-solid fa-trophy"></i>
+        </div>
+    </button>
+
+</div>
+
+<div id="scheduleModal" class="modal-overlay hidden-section">
+    <div class="modal-card glass-card glow-purple">
+        <div class="modal-header">
+            <h3>📅 SCHEDULE MATCH</h3>
+        </div>
+        
+        <div class="modal-section">
+            <label style="color:#aaa; font-size:12px;">TEAMS</label>
+            <div style="display:flex; gap:10px; margin-top:5px;">
+                <input type="text" id="schTeamA" placeholder="Team A" class="simple-input">
+                <span style="padding-top:10px; color:#888;">VS</span>
+                <input type="text" id="schTeamB" placeholder="Team B" class="simple-input">
+            </div>
+        </div>
+
+        <div class="modal-section">
+            <label style="color:#aaa; font-size:12px;">DETAILS</label>
+            <input type="date" id="schDate" class="simple-input full-width">
+            <input type="time" id="schTime" class="simple-input full-width" style="margin-top:10px;">
+            <input type="text" id="schGround" placeholder="Ground / Venue" class="simple-input full-width" style="margin-top:10px;">
+        </div>
+
+        <button class="confirm-wicket-btn" onclick="saveSchedule()">
+            SAVE SCHEDULE <i class="fa-solid fa-check"></i>
+        </button>
+        <button class="close-cross" onclick="closeAnyModal('scheduleModal')" style="margin-top:15px; font-size:12px; color:#888;">CANCEL</button>
+    </div>
+</div>
+
+<section id="scheduleListPage" class="page-container hidden-section">
+    <div class="page-header" style="position: relative;">
+        <button class="back-btn sch-back-btn" onclick="closeSchedulePage()">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <h2>UPCOMING <span class="highlight-text">MATCHES</span></h2>
+    </div>
+
+    <div id="scheduledMatchesContainer" class="scrollable-content" style="padding-bottom:100px;">
+    </div>
+</section>
+
+    <div id="teamSelectionPage" class="page-container hidden-section">
+        
+        <div class="page-header">
+            <button type="button" class="back-btn" onclick="goBackHome()"><i class="fa-solid fa-arrow-left"></i></button>
+            <h2>SELECT <span class="highlight-text">TEAMS</span></h2>
+        </div>
+
+        <div class="team-input-box glass-card glow-border-blue">
+            <div class="team-icon-circle blue-glow">
+                <i class="fa-solid fa-user-astronaut"></i>
+            </div>
+            <h3 class="input-label">HOST TEAM (A)</h3>
+            <input type="text" id="teamA" placeholder="Enter Team Name" value="Kings XI">
+        </div>
+
+        <div class="vs-divider-neon">
+            <span>V/S</span>
+        </div>
+
+        <div class="team-input-box glass-card glow-border-purple">
+            <div class="team-icon-circle purple-glow">
+                <i class="fa-solid fa-user-ninja"></i>
+            </div>
+            <h3 class="input-label">VISITOR TEAM (B)</h3>
+            <input type="text" id="teamB" placeholder="Enter Team Name" value="Zalmi Stars">
+        </div>
+
+        <button type="button" class="neon-action-btn" onclick="goToToss()">
+            NEXT STEP <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+    </div>
+
+    <div id="squadPage" class="page-container hidden-section">
+        
+        <div class="page-header">
+            <button type="button" class="back-btn" onclick="backToTeamSelect()"><i class="fa-solid fa-arrow-left"></i></button>
+            <div class="header-text">
+                <span class="small-label">MANAGE SQUAD FOR</span>
+                <h2 id="squadTeamTitle" class="highlight-text">TEAM A</h2>
+            </div>
+        </div>
+
+        <div class="glass-card add-player-box">
+            <input type="text" id="playerNameInput" placeholder="Enter Player Name..." onkeypress="handleEnter(event)">
+            <button type="button" class="add-btn" onclick="addPlayer()">
+                <i class="fa-solid fa-plus"></i>
+            </button>
+        </div>
+
+        <div class="players-list-container" id="playersList">
+            <div class="empty-state">No players added yet</div>
+        </div>
+
+        <p class="min-req-text" id="minReqText">* Minimum 2 players required</p>
+
+        <button id="squadNextBtn" class="neon-action-btn disabled-btn" onclick="nextSquadStep()">
+            CONFIRM SQUAD <i class="fa-solid fa-check"></i>
+        </button>
+
+    </div>
+
+        <div id="tossPage" class="page-container hidden-section">
+        
+        <div class="page-header">
+            <h2 class="section-title">IT'S <span class="highlight-text">TOSS TIME</span></h2>
+        </div>
+
+        <div class="caller-selector glass-card">
+            <span class="label">WHO IS CALLING?</span>
+            <div class="toggle-wrapper" onclick="toggleCaller()">
+                <div class="toggle-bg"></div>
+                <span id="callerNameDisplay" class="toggle-text">Visitor Team</span>
+            </div>
+        </div>
+
+      <div class="coin-wrapper">
+    <div id="coin" class="coin-body">
+        
+        <div class="coin-face face-front">
+            <div class="rim-silver"></div>
+            <div class="moon-star-center">
+                <div class="moon-shape"></div>
+                <div class="star-shape-silver">★</div>
+            </div>
+        </div>
+
+        <div class="coin-face face-back">
+            <div class="rim-silver"></div>
+            <div class="five-center">
+                <span class="number-five-text">5</span>
+                <span class="rupee-text-small">روپیہ</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+        <div id="tossControls" class="toss-controls">
+            <p class="instruction-text">Tap to Call</p>
+            <div class="call-buttons">
+                <button class="call-btn moon-btn" onclick="flipCoin('CHAAND')">
+                    <i class="fa-solid fa-moon"></i> CHAAND
+                </button>
+                <button class="call-btn five-btn" onclick="flipCoin('PAANCH')">
+                    <i class="fa-solid fa-5"></i> PAANCH
+                </button>
+            </div>
+        </div>
+
+        <div id="tossResult" class="toss-result hidden-section glass-card">
+            <h3 id="winnerName" class="winner-text">WINNER!</h3>
+            <p id="resultDescription" class="result-desc">Result was...</p>
+            
+            <div class="decision-buttons">
+                <button class="decide-btn bat" onclick="finalDecision('BAT')">
+                    BAT FIRST
+                </button>
+                <button class="decide-btn bowl" onclick="finalDecision('BOWL')">
+                    BOWL FIRST
+                </button>
+            </div>
+
+            <button class="retoss-btn" onclick="resetToss()">
+                <i class="fa-solid fa-rotate-right"></i> Re-Toss
+            </button>
+        </div>
+
+    </div>
+
+        <div id="inningsSetupPage" class="page-container hidden-section">
+        
+        <div class="page-header">
+            <h2 class="section-title">SET <span class="highlight-text">OPENERS</span></h2>
+        </div>
+
+        <div class="setup-section">
+            <h3 class="section-label"><i class="fa-solid fa-baseball-bat-ball"></i> BATTING TEAM</h3>
+            
+            <div class="selection-grid">
+                <div class="player-select-card glass-card">
+                    <div class="role-icon blue"><i class="fa-solid fa-user-astronaut"></i></div>
+                    <label>STRIKER</label>
+                    <div class="custom-select-wrapper">
+                        <select id="strikerSelect">
+                            <option value="" disabled selected>Select Player</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                    </div>
+                </div>
+
+                <div class="player-select-card glass-card">
+                    <div class="role-icon blue"><i class="fa-solid fa-user"></i></div>
+                    <label>NON-STRIKER</label>
+                    <div class="custom-select-wrapper">
+                        <select id="nonStrikerSelect">
+                            <option value="" disabled selected>Select Player</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mini-vs">
+            <span>VS</span>
+        </div>
+
+        <div class="setup-section">
+            <h3 class="section-label" style="color: #bd00ff;"><i class="fa-solid fa-baseball"></i> BOWLING TEAM</h3>
+            
+            <div class="selection-grid single-center">
+                <div class="player-select-card glass-card glow-purple">
+                    <div class="role-icon purple"><i class="fa-solid fa-meteor"></i></div>
+                    <label>OPENING BOWLER</label>
+                    <div class="custom-select-wrapper">
+                        <select id="bowlerSelect">
+                            <option value="" disabled selected>Select Bowler</option>
+                        </select>
+                        <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="neon-action-btn pulse-btn" onclick="startOfficialMatch()">
+            LET'S PLAY <i class="fa-solid fa-play"></i>
+        </button>
+
+    </div>
+
+    <div id="matchRulesPage" class="page-container hidden-section">
+        
+        <div class="page-header">
+            <h2 class="section-title">MATCH <span class="highlight-text">CONDITIONS</span></h2>
+        </div>
+
+        <div class="rules-section">
+            <label class="rules-label"><i class="fa-solid fa-location-dot"></i> GROUND / VENUE</label>
+            <div class="glass-input-wrapper">
+                <input type="text" id="groundName" placeholder="Enter Ground Name (e.g. City Stadium)">
+            </div>
+        </div>
+
+        <div class="rules-section">
+            <label class="rules-label"><i class="fa-solid fa-stopwatch"></i> OVERS</label>
+            <div class="overs-grid">
+                <button class="over-btn" onclick="selectOvers(this, 2)">2</button>
+                <button class="over-btn" onclick="selectOvers(this, 5)">5</button>
+                <button class="over-btn" onclick="selectOvers(this, 10)">10</button>
+                <button class="over-btn" onclick="selectOvers(this, 20)">20</button>
+                <input type="number" id="customOvers" class="over-input" placeholder="Custom" oninput="clearOverBtns()">
+            </div>
+        </div>
+
+        <div class="rules-section">
+            <label class="rules-label"><i class="fa-solid fa-layer-group"></i> PITCH TYPE</label>
+            <div class="pitch-container">
+                <div class="pitch-card" onclick="selectPitch(this, 'CEMENT')">
+                    <div class="pitch-icon cement"></div>
+                    <span>Cement</span>
+                </div>
+                <div class="pitch-card" onclick="selectPitch(this, 'TURF')">
+                    <div class="pitch-icon turf"></div>
+                    <span>Turf/Grass</span>
+                </div>
+                <div class="pitch-card" onclick="selectPitch(this, 'ROUGH')">
+                    <div class="pitch-icon rough"></div>
+                    <span>Rough/Mud</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="rules-section">
+            <label class="rules-label"><i class="fa-solid fa-baseball"></i> BALL TYPE</label>
+            <div class="ball-container">
+                <div class="ball-card" onclick="selectBall(this, 'HARD_BALL')">
+                    <div class="real-ball hard-ball">
+                        <div class="seam"></div>
+                    </div>
+                    <span>Hard</span>
+                </div>
+                
+                <div class="ball-card" onclick="selectBall(this, 'TAPE_BALL')">
+                    <div class="real-ball tape-ball"></div>
+                    <span>Tape</span>
+                </div>
+
+                <div class="ball-card" onclick="selectBall(this, 'CORK_BALL')">
+                    <div class="real-ball cork-ball">
+                        <div class="seam"></div>
+                    </div>
+                    <span>Cork</span>
+                </div>
+            </div>
+        </div>
+
+        <button class="neon-action-btn" onclick="launchScoreboard()">
+            START SCORING <i class="fa-solid fa-rocket"></i>
+        </button>
+
+    </div>
+
+    
+    
+        <div id="mainScoreboardPage" class="page-container hidden-section high-visibility-mode">
+        
+          <div class="score-header">
+    
+    <div class="venue-info">
+        <i class="fa-solid fa-location-dot"></i> <span id="displayGround">Ground Name</span>
+    </div>
+
+    <div class="live-indicator">
+        <span class="blink-dot"></span> LIVE
+    </div>
+    
+    <div class="header-right">
+        <button class="share-icon-btn" id="audioBtn" onclick="toggleCommentary()">
+            <i class="fa-solid fa-volume-high"></i>
+        </button>
+        <span class="innings-badge">1st INN</span>
+        <button class="share-icon-btn" id="shareBtn" onclick="takeScreenshot()">
+            <i class="fa-solid fa-share-nodes"></i>
+        </button>
+    </div>
+
+</div>
+   
+
+
+        <div class="hero-score-board">
+            <div class="team-names-row">
+                <span id="battingTeamName" class="active-team">KINGS</span>
+                <span class="vs-text">v/s</span>
+                <span id="bowlingTeamName" class="inactive-team">ZALMI</span>
+            </div>
+            
+            <div class="main-digits">
+                <div class="score-box">
+                    <span id="totalRuns">0</span><span class="sep">-</span><span id="totalWickets">0</span>
+                </div>
+                <div class="over-box">
+                    <span id="currentOvers">0.0</span> <small>OVS</small>
+                </div>
+            </div>
+                            <div class="rates-row">
+                <div class="rate-item">CRR: <strong id="crr">0.00</strong></div>
+                <div class="rate-item" id="rrrBox" style="display: none;">RRR: <strong id="rrr">0.00</strong></div>
+                <div class="rate-item" id="projBox">PROJ: <strong id="projScore">0</strong></div>
+            </div>
+
+            <div id="chaseEquation" class="chase-strip hidden-section">
+                TARGET: <span id="targetDisplay">0</span> | NEED <span id="runsNeed">0</span> OFF <span id="ballsRem">0</span>
+            </div>
+
+        </div>
+
+        <div class="stats-table-container glass-card" style="position: relative;">
+            
+            <table class="pro-table">
+                <thead>
+                    <tr class="table-head">
+                        <th class="text-left">BATSMAN</th>
+                        <th>R</th>
+                        <th>B</th>
+                        <th>4s</th>
+                        <th>6s</th>
+                        <th>SR</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="player-row active-striker">
+                        <td class="text-left">
+                            <i class="fa-solid fa-caret-right neon-arrow"></i> 
+                            <span id="displayStriker">Babar</span>
+                        </td>
+                        <td id="s_runs">0</td>
+                        <td id="s_balls">0</td>
+                        <td id="s_4s">0</td>
+                        <td id="s_6s">0</td>
+                        <td id="s_sr">0.0</td>
+                    </tr>
+                    <tr class="player-row">
+                        <td class="text-left"><span id="displayNonStriker">Rizwan</span></td>
+                        <td id="ns_runs">0</td>
+                        <td id="ns_balls">0</td>
+                        <td id="ns_4s">0</td>
+                        <td id="ns_6s">0</td>
+                        <td id="ns_sr">0.0</td>
+                    </tr>
+                </tbody>
+            </table>
+            <button class="mid-swap-btn" onclick="manualSwap()">
+    <i class="fa-solid fa-repeat"></i>
+</button>
+
+            <div class="divider-line"></div>
+
+            <table class="pro-table">
+                <thead>
+                    <tr class="table-head">
+                        <th class="text-left">BOWLER</th>
+                        <th>O</th>
+                        <th>M</th>
+                        <th>R</th>
+                        <th>W</th>
+                        <th>ECO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="player-row current-bowler">
+                        <td class="text-left">
+                            <i class="fa-solid fa-baseball"></i> 
+                            <span id="displayBowler">Shaheen</span>
+                        </td>
+                        <td id="b_overs">0.0</td>
+                        <td id="b_maiden">0</td>
+                        <td id="b_runs">0</td>
+                        <td id="b_wkts">0</td>
+                        <td id="b_eco">0.0</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="timeline-container">
+            <div class="timeline-label">THIS OVER</div>
+            <div class="timeline-scroll" id="thisOverBalls">
+                <div class="t-ball empty"></div>
+                <div class="t-ball empty"></div>
+                <div class="t-ball empty"></div>
+                <div class="t-ball empty"></div>
+                <div class="t-ball empty"></div>
+                <div class="t-ball empty"></div>
+            </div>
+        </div>
+        <div class="match-center-strip">
+            <div class="mc-card" onclick="openFullScorecard()">
+                <div class="mc-icon neon-blue"><i class="fa-solid fa-list-ol"></i></div>
+                <span>Scorecard</span>
+            </div>
+            <div class="mc-card" onclick="openPartnership()">
+                <div class="mc-icon neon-pink"><i class="fa-solid fa-handshake"></i></div>
+                <span>Partnership</span>
+            </div>
+            <div class="mc-card" onclick="openGraphs()">
+                <div class="mc-icon neon-green"><i class="fa-solid fa-chart-area"></i></div>
+                <span>Graphs</span>
+            </div>
+            <div class="mc-card" onclick="openCommentary()">
+                <div class="mc-icon neon-yellow"><i class="fa-solid fa-comments"></i></div>
+                <span>Comm.</span>
+            </div>
+            <div class="mc-card" onclick="declareInning()">
+                <div class="mc-icon neon-red"><i class="fa-solid fa-hand-paper"></i></div>
+                <span>Declare</span>
+            </div>
+            <div class="mc-card" onclick="endMatchForce()">
+                <div class="mc-icon neon-orange"><i class="fa-solid fa-power-off"></i></div>
+                <span>End Match</span>
+            </div>
+        </div>
+
+        <div class="pro-keypad">
+            <div class="keypad-grid">
+                <button class="score-btn btn-0" onclick="addScore(0)">0</button>
+                <button class="score-btn btn-1" onclick="addScore(1)">1</button>
+                
+                <button class="score-btn btn-2" onclick="addScore(2)">2</button>
+                <button class="score-btn btn-wd" onclick="addScore('WD')">WD</button>
+                
+                
+                <button class="score-btn btn-3" onclick="addScore(3)">3</button>
+                <button class="score-btn btn-4" onclick="addScore(4)">4</button>
+
+                <button class="score-btn btn-6" onclick="addScore(6)">6</button>
+                <button class="score-btn btn-nb" onclick="addScore('NB')">NB</button>
+
+
+                                <button class="key-btn undo-btn" onclick="undoLastBall()">
+                    <i class="fa-solid fa-rotate-left"></i>
+                </button>
+                
+                <button class="key-btn wicket-btn" onclick="addScore('W')">OUT</button>
+                <button class="key-btn" onclick="addScore(5)">5</button>
+                
+             <button class="key-btn blb-btn" onclick="openByeLegByeModal()">
+    B/LB
+</button>
+  
+            </div>
+        </div>
+
+    </div>
+<div id="wicketStep1Modal" class="modal-overlay hidden-section">
+    <div class="modal-card glass-card glow-red">
+        <div class="modal-header">
+            <h3><i class="fa-solid fa-skull-crossbones"></i> WICKET FALL!</h3>
+        </div>
+
+        <div class="modal-section">
+            <label>WHO GOT OUT?</label>
+            <div class="toggle-switch">
+                <button id="btnOutStriker" class="switch-btn active" onclick="selectOutPlayer('striker')">Striker</button>
+                <button id="btnOutNonStriker" class="switch-btn" onclick="selectOutPlayer('nonStriker')">Non-Striker</button>
+            </div>
+        </div>
+
+        <div class="modal-section">
+            <label>DISMISSAL TYPE</label>
+            <div class="wicket-types-grid">
+                <div class="w-type active" onclick="selectWicketType(this, 'Bowled')">Bowled</div>
+                <div class="w-type" onclick="selectWicketType(this, 'Catch')">Catch</div>
+                <div class="w-type" onclick="selectWicketType(this, 'LBW')">LBW</div>
+                <div class="w-type special-wicket" onclick="selectWicketType(this, 'Run Out')">Run Out</div>
+                <div class="w-type special-wicket" onclick="selectWicketType(this, 'Stumped')">Stumped</div>
+            </div>
+        </div>
+
+        <button class="confirm-wicket-btn" onclick="proceedToNewPlayer()">
+            NEXT STEP <i class="fa-solid fa-arrow-right"></i>
+        </button>
+        <button class="close-cross" onclick="closeAnyModal('wicketStep1Modal')" style="margin-top:10px; color:#888;">CANCEL</button>
+    </div>
+</div>
+
+<div id="wicketStep2Modal" class="modal-overlay hidden-section">
+    <div class="modal-card glass-card glow-blue">
+        <div class="modal-header">
+            <h3><i class="fa-solid fa-user-plus"></i> NEW BATSMAN</h3>
+        </div>
+        
+        <p class="modal-desc">Who is coming to bat next?</p>
+
+        <div class="modal-section">
+            <div class="new-player-row">
+                <div class="custom-select-wrapper" style="flex: 1;">
+                    <select id="newBatsmanSelect">
+                        <option value="" disabled selected>Select New Player</option>
+                    </select>
+                    <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                </div>
+
+                <button class="quick-add-btn" onclick="toggleQuickAdd()">
+                    <i class="fa-solid fa-plus"></i>
+                </button>
+            </div>
+
+            <div id="quickAddBox" class="quick-input-box hidden-section">
+                <input type="text" id="newPlayerNameInput" placeholder="Enter Name...">
+                <button class="save-small-btn" onclick="saveNewPlayer()">
+                    <i class="fa-solid fa-check"></i>
+                </button>
+            </div>
+        </div>
+
+        <button class="confirm-wicket-btn" style="background: var(--neon-blue); color: black;" onclick="confirmWicketFinal()">
+            UPDATE SCOREBOARD <i class="fa-solid fa-check"></i>
+        </button>
+    </div>
+</div>
+
+
+
+        <div id="inningsBreakModal" class="modal-overlay hidden-section">
+            <div class="modal-card glass-card glow-gold">
+                <div class="modal-header">
+                    <h3><i class="fa-solid fa-trophy"></i> INNINGS ENDED</h3>
+                </div>
+
+                <div class="target-box">
+                    <span class="target-label">TARGET SET</span>
+                    <h1 id="targetBigDisplay">0</h1>
+                    <p id="targetTextDisplay">Team B needs 0 runs to win</p>
+                </div>
+
+                <button class="confirm-wicket-btn gold-btn" onclick="setupSecondInnings()">
+                    START 2nd INNINGS <i class="fa-solid fa-play"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="matchResultModal" class="modal-overlay hidden-section">
+            <div class="modal-card glass-card glow-winner">
+                <div class="modal-header">
+                    <h3><i class="fa-solid fa-trophy"></i> MATCH FINISHED</h3>
+                </div>
+                
+                <div class="winner-box">
+                    <h2 id="winnerTeamName">TEAM A WON!</h2>
+                    <p id="winMarginText">by 4 wickets</p>
+                </div>
+<div class="modal-footer-buttons" style="display: flex; gap: 10px; margin-top: 20px;">
+    <button class="confirm-wicket-btn" onclick="saveAndExitMatch()" style="background: var(--neon-blue); color: #000;">
+        SAVE & END <i class="fa-solid fa-floppy-disk"></i>
+    </button>
+
+</div>  
+            </div>
+        </div>
+
+        <div id="extrasModal" class="modal-overlay hidden-section">
+            <div class="modal-card glass-card glow-blue">
+                <div class="modal-header">
+                    <h3 id="extraTitle">WIDE BALL</h3>
+                </div>
+                
+                <p class="modal-desc">Runs scored off this delivery?</p>
+
+                <div class="extras-grid">
+                    <button class="ex-btn" onclick="confirmExtraRuns(0)">0</button>
+                    <button class="ex-btn" onclick="confirmExtraRuns(1)">1</button>
+                    <button class="ex-btn" onclick="confirmExtraRuns(2)">2</button>
+                    <button class="ex-btn" onclick="confirmExtraRuns(3)">3</button>
+                    <button class="ex-btn four" onclick="confirmExtraRuns(4)">4</button>
+                </div>
+
+                <div class="extra-options">
+                    <span class="info-text">* 1 Extra Run will be added automatically</span>
+                </div>
+            </div>
+        </div>
+                <div id="fullScorecardModal" class="modal-overlay hidden-section">
+            <div class="modal-card glass-card full-screen-modal no-red-border">
+                
+                <div class="sc-header-tabs">
+                    <button class="tab-btn active" id="tab1" onclick="switchScorecardTab(1)">INNINGS 1</button>
+                    <button class="tab-btn" id="tab2" onclick="switchScorecardTab(2)">INNINGS 2</button>
+                    <button class="close-cross" onclick="closeAnyModal('fullScorecardModal')"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <div class="sc-body">
+                    
+                    <div class="table-wrapper">
+                        <h4 class="section-head-sc">BATTING</h4>
+                        <table class="full-table">
+                            <thead>
+                                <tr>
+                                    <th style="text-align: left;">BATSMAN</th>
+                                    <th>R</th>
+                                    <th>B</th>
+                                    <th>4s</th>
+                                    <th>6s</th>
+                                    <th>SR</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sc_batting_body">
+                                </tbody>
+                        </table>
+                    </div>
+
+                    <div class="extras-row">
+                        <span>EXTRAS</span>
+                        <span id="sc_extras_detail">W:0 NB:0 LB:0 B:0</span>
+                        <strong id="sc_extras_total">0</strong>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <h4 class="section-head-sc">BOWLING</h4>
+                        <table class="full-table">
+                            <thead>
+                                <tr>
+                                    <th style="text-align: left;">BOWLER</th>
+                                    <th>O</th>
+                                    <th>M</th>
+                                    <th>R</th>
+                                    <th>W</th>
+                                    <th>ECO</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sc_bowling_body">
+                                </tbody>
+                        </table>
+                    </div>
+
+                    <div class="fow-section">
+                        <small id="sc_fow">Fall of Wickets: Not yet</small>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+                <div id="partnershipModal" class="modal-overlay hidden-section">
+            <div class="modal-card glass-card full-screen-modal no-red-border">
+                
+                <div class="sc-header-tabs">
+                    <button class="tab-btn active" id="partTab1" onclick="switchPartnershipTab(1)">INNINGS 1</button>
+                    <button class="tab-btn" id="partTab2" onclick="switchPartnershipTab(2)">INNINGS 2</button>
+                    <button class="close-cross" onclick="closeAnyModal('partnershipModal')"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+
+                <div class="sc-body" id="partnershipListBody">
+                    </div>
+
+            </div>
+        </div>
+
+
+                <div id="graphsModal" class="modal-overlay hidden-section">
+            <div class="modal-card glass-card full-screen-modal no-red-border">
+                <div class="modal-header">
+                    <h3>MATCH ANALYSIS</h3>
+                    <button class="close-btn" onclick="closeAnyModal('graphsModal')"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                
+                <div class="sc-body">
+                    <div class="graph-section">
+                        <h4 class="section-head-sc">WORM CHART (Cumulative)</h4>
+                        <div class="chart-container">
+                            <canvas id="wormCanvas" width="600" height="300"></canvas>
+                        </div>
+                        <div class="chart-legend">
+                            <span style="color: #00f2ff">● Innings 1</span>
+                            <span style="color: #ff00ff; margin-left: 10px;">● Innings 2</span>
+                        </div>
+                    </div>
+
+                    <div class="graph-section">
+                        <h4 class="section-head-sc">MANHATTAN (Per Over)</h4>
+                        <div class="chart-container">
+                            <canvas id="manhattanCanvas" width="600" height="300"></canvas>
+                        </div>
+                        <div class="chart-legend">
+                            <span style="color: #39ff14">▮ Runs</span>
+                            <span style="color: #ff003c; margin-left: 10px;">● Wicket</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+       <div id="commModal" class="modal-overlay hidden-section">
+    <div class="modal-card glass-card full-screen-modal">
+        <div class="modal-header">
+            <h3>MATCH COMMENTARY</h3>
+            <button class="close-btn" onclick="closeAnyModal('commModal')"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        
+        <div class="sc-header-tabs">
+            <button class="tab-btn active" id="commTab1" onclick="switchCommTab(1)">INNINGS 1</button>
+            <button class="tab-btn" id="commTab2" onclick="switchCommTab(2)">INNINGS 2</button>
+        </div>
+
+        <div id="commList" class="comm-container" style="padding: 15px; overflow-y: auto; max-height: 80vh;">
+            </div>
+    </div>
+</div>
+
+
+<div id="bowlerModal" class="modal-overlay hidden-section">
+    <div class="glass-modal">
+        <div class="modal-header">
+            <h3><i class="fa-solid fa-baseball-ball"></i> Next Bowler?</h3>
+        </div>
+        
+        <div class="modal-body">
+            <p style="color:#aaa; font-size:12px; margin-bottom:10px;">Select bowler for the next over</p>
+            <div id="bowlerListContainer" class="sc-list-body" style="max-height: 250px; overflow-y: auto;">
+                </div>
+            
+            <button onclick="addNewBowlerFromPopup()" class="action-btn-outline" style="width:100%; margin-top:15px;">
+                <i class="fa-solid fa-plus"></i> Add New Bowler
+            </button>
+        </div>
+    </div>
+</div>
+
+<section id="historyPage" class="page-container hidden-section">
+    <div class="page-header">
+        <button class="back-btn" onclick="closeHistoryPage()">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <h2>MATCH HISTORY</h2>
+    </div>
+
+    <div class="scrollable-content" style="height: 80vh; overflow-y: auto; padding-bottom: 100px;">
+        <div id="historyListContainer"></div>
+        
+        <div id="emptyHistoryMsg" style="display:none; text-align:center; padding:50px; color:#666;">
+            <i class="fa-solid fa-folder-open" style="font-size: 40px; margin-bottom:10px;"></i>
+            <p>No matches played yet.</p>
+        </div>
+    </div>
+</section>
+
+
+<div id="blbModal" class="modal-overlay hidden-section">
+    <div class="modal-card glass-card glow-purple">
+        <div class="modal-header">
+            <h3>EXTRA RUNS</h3>
+        </div>
+
+        <div class="modal-section">
+            <label style="color:#aaa; font-size:12px;">SELECT TYPE:</label>
+            <div class="toggle-switch" style="margin-top:10px;">
+                <button id="btnBye" class="switch-btn active" onclick="setBlbType('B')">BYE</button>
+                <button id="btnLegBye" class="switch-btn" onclick="setBlbType('LB')">LEG BYE</button>
+            </div>
+        </div>
+
+        <p class="modal-desc" style="margin-top:20px;">How many runs?</p>
+
+        <div class="extras-grid">
+            <button class="ex-btn" onclick="confirmBlbRuns(1)">1</button>
+            <button class="ex-btn" onclick="confirmBlbRuns(2)">2</button>
+            <button class="ex-btn" onclick="confirmBlbRuns(3)">3</button>
+            <button class="ex-btn four" onclick="confirmBlbRuns(4)">4</button>
+        </div>
+
+        <button class="close-cross" onclick="closeAnyModal('blbModal')" style="margin-top:15px; font-size:14px; color:#888;">CANCEL</button>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+<div id="duckModal" class="modal-overlay hidden-section">
+    <div class="duck-container">
+        <div class="fire-glow"></div>
+        <div class="duck-emoji">🦆</div>
+        <h1 class="roast-title">DUCK ROASTED!</h1>
+        <p class="roast-msg">Oops! 0 pe out? Koi baat nahi!</p>
+    </div>
+</div>
+<div id="thirdUmpireModal" class="modal-overlay hidden-section">
+    <div class="umpire-screen glass-card">
+        <div class="red-lights-strip top"></div>
+        
+        <h2 class="pending-text">DECISION PENDING...</h2>
+        
+        <div class="big-decision-box">
+            <h1 id="umpireDecisionText" class="neon-red-text"></h1>
+        </div>
+
+        <div class="red-lights-strip bottom"></div>
+    </div>
+</div>
+
+<div id="profileMenuModal" class="modal-overlay hidden-section">
+    <div class="modal-card glass-card" style="max-width: 300px;">
+        <div class="modal-header">
+            <h3>MY PROFILE</h3>
+        </div>
+        
+        <div class="profile-menu-list">
+            <button class="menu-item-btn" onclick="openAboutPage()">
+                <i class="fa-solid fa-circle-info neon-blue-icon"></i> 
+                <span>About App</span>
+                <i class="fa-solid fa-chevron-right arrow-small"></i>
+            </button>
+            
+            <button class="menu-item-btn" onclick="shareApp()">
+                <i class="fa-solid fa-share-nodes neon-purple-icon"></i> 
+                <span>Share App</span>
+                <i class="fa-solid fa-chevron-right arrow-small"></i>
+            </button>
+
+            <button class="menu-item-btn close-btn-red" onclick="closeAnyModal('profileMenuModal')">
+                <i class="fa-solid fa-xmark"></i> 
+                <span>Close</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="aboutPage" class="page-container hidden-section" style="position: fixed; top: 0; left: 0; height: 100vh; background: var(--bg-core); z-index: 2000; overflow-y: auto;">
+    
+    <div class="page-header" style="justify-content: center;">
+        <button class="back-btn" onclick="closeAboutPage()" style="position: absolute; left: 20px;">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+        <h2>ABOUT <span class="highlight-text">US</span></h2>
+    </div>
+
+    <div class="about-content-wrapper">
+        
+        <div class="about-logo-section">
+            <div class="logo-glow-circle">
+                <i class="fa-solid fa-bolt"></i>
+            </div>
+            <h1 class="app-name-big">Score<span style="color:#bd00ff">Baz</span></h1>
+            <p class="app-version">Version 1.0.0 (Pro Edition)</p>
+        </div>
+
+        <div class="dev-card glass-card">
+            <div class="dev-header">
+                <img src="https://cdn-icons-png.flaticon.com/512/103/103923.png" alt="Cricket Logo" class="dev-img" style="padding: 8px; background: rgba(0, 242, 255, 0.1);">
+                
+                <div class="dev-info">
+                    <h3 class="dev-name">Developed by Anas</h3>
+                    <span class="dev-role">Full Stack Developer</span>
+                </div>
+            </div>
+
+            <p class="dev-bio">
+                "Passion aur Code ka behtareen combination. Humne yeh app is liye design ki hai taake aapka cricket experience digital, fast aur paper-less ho sake."
+            </p>
+            
+            <div class="tech-chips">
+                <span>🔥 Neon UI</span>
+                <span>📊 Analytics</span>
+                <span>⚡ Fast Scoring</span>
+            </div>
+        </div>
+
+        <div class="contact-section">
+            <p class="contact-label">FOR FEEDBACK & QUERIES</p>
+            <a href="https://wa.me/923130654518" target="_blank" class="whatsapp-btn">
+                <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+            </a>
+            <p class="contact-number">+92 313 0654518</p>
+        </div>
+
+        <div class="club-signature">
+            <div class="divider-line-small"></div>
+            <p class="club-name">Fujian wala cricket club</p>
+            <p class="proudly-text">Proudly Powered By</p>
+        </div>
+
+    </div>
+</div>
+
+
+<body>
+    <div id="ignitionSplash">
+    <div class="splash-center">
+        <div class="energy-orb"></div>
+        
+        <div class="shockwave-ring"></div>
+
+        <h1 class="ignition-logo">
+            <span class="ig-cric">Cric</span><span class="ig-baz">Baz</span>
+        </h1>
+        
+        <p class="ig-tagline">FUTURE OF SCORING</p>
+    </div>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
